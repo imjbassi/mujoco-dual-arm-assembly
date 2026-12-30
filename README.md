@@ -14,7 +14,9 @@ weights, external meshes, ROS installation, or GPU training required.
 
 Use Python 3.11 or newer. On Windows, **double-click `launch-demo.bat`** to create
 a virtual environment, install dependencies if needed, and launch the viewer.
-The first launch requires an internet connection.
+The first launch requires an internet connection. Dependency versions are pinned
+in [`constraints.txt`](constraints.txt); the commands below and `launch-demo.bat`
+install with that lock.
 
 Or use PowerShell:
 
@@ -22,7 +24,7 @@ Or use PowerShell:
 git clone https://github.com/imjbassi/mujoco-dual-arm-assembly.git
 cd mujoco-dual-arm-assembly
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev,record]"
+.\.venv\Scripts\python.exe -m pip install -c constraints.txt -e ".[dev,record]"
 .\.venv\Scripts\python.exe -m dual_arm_assembly demo
 ```
 
@@ -31,7 +33,7 @@ On Linux/macOS:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e '.[dev,record]'
+pip install -c constraints.txt -e '.[dev,record]'
 python -m dual_arm_assembly demo
 # macOS interactive viewer: use mjpython -m dual_arm_assembly demo
 ```
@@ -126,13 +128,14 @@ src/dual_arm_assembly/
   cli.py           Viewer, benchmark, recording, model export
 tests/             Physics, failure, reproducibility, and CLI integration checks
 docs/              Design notes and generated demo media
+constraints.txt    Pinned runtime, dev, record and transitive dependency versions
 .github/workflows/ GitHub Actions test/build matrix
 ```
 
 ## Validate
 
 ```bash
-python -m pip install -e '.[dev]'
+python -m pip install -c constraints.txt -e '.[dev]'
 pytest -q
 ruff check .
 ruff format --check .
@@ -142,8 +145,10 @@ python -m build
 The tests exercise successful randomized trials, real contact and a force abort,
 rejection of an off-center insertion, reproducible reset, configuration validation,
 MJCF compilation, and CLI report generation. GitHub Actions runs headless tests
-on Windows and Linux with Python 3.11 and 3.13. See [validation notes](docs/VALIDATION.md)
-for the initial local run; the configured CI matrix is separate from local evidence.
+on Windows and Linux with Python 3.11 and 3.13, installing with `constraints.txt`.
+See [validation notes](docs/VALIDATION.md) for the initial local run and the
+locked-dependency verification; the configured CI matrix is separate from local
+evidence.
 
 ## Extend it
 

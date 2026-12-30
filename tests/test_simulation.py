@@ -93,6 +93,7 @@ def test_export_compiles_and_reports_are_serializable(tmp_path):
         {"force_limit": float("nan")},
         {"offset_mm": float("inf")},
         {"offset_mm": 31},
+        {"offset_mm": -31},
         {"duration": 1},
         {"duration": float("nan")},
     ],

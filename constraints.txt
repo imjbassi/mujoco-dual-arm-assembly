@@ -1,0 +1,45 @@
+# Dependency lock for mujoco-dual-arm-assembly (runtime, dev and record extras).
+#
+# Install with the lock applied:
+#   python -m pip install -c constraints.txt -e ".[dev]"
+#   python -m pip install -c constraints.txt -e ".[dev,record]"
+#
+# Versions were resolved and verified on Windows (Python 3.14) and Linux
+# (Python 3.11 and 3.13): pytest passes, ruff checks pass, and `python -m build`
+# succeeds. numpy==2.4.6 is intentionally used everywhere: numpy 2.6.0 requires
+# Python >= 3.12, while the project still supports 3.11. CI installs the
+# Python 3.11 / 3.13 matrix with this file; the build backend is pinned in
+# pyproject.toml so isolated builds use the same setuptools.
+#
+# Regenerate after dependency changes with:
+#   python -m pip install -e ".[dev,record]" && python -m pip freeze
+
+# Runtime dependencies (pyproject.toml: dependencies)
+mujoco==3.17.0
+numpy==2.4.6
+
+# Development dependencies (pyproject.toml: dev extra)
+pytest==9.2.0
+ruff==0.17.8
+build==1.6.1
+
+# Recording dependencies (pyproject.toml: record extra)
+imageio==2.39.0
+imageio-ffmpeg==0.8.2
+pillow==13.0.0
+
+# Transitive dependencies
+absl-py==2.5.1
+colorama==0.4.6 ; sys_platform == "win32"
+etils==1.15.0
+fsspec==2026.9.0
+glfw==2.11.1
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.1
+pyopengl==4.0.0
+pyproject-hooks==1.3.3
+typing-extensions==4.16.0
+websockets==17.4
+zipp==4.1.2

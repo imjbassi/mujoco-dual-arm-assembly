@@ -7,7 +7,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 ".venv\Scripts\python.exe" -c "import dual_arm_assembly" >nul 2>&1
 if errorlevel 1 (
-    ".venv\Scripts\python.exe" -m pip install -e .
+    ".venv\Scripts\python.exe" -m pip install -c constraints.txt -e .
     if errorlevel 1 goto failed
 )
 ".venv\Scripts\python.exe" -m dual_arm_assembly demo
